@@ -195,3 +195,14 @@ footer a { color: var(--muted); }
 
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Cykie Plus */
+.plus-card { position: relative; overflow: hidden; }
+.plus-card::after { content: ""; position: absolute; inset: -40% -30% auto auto; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 179, 199, .35), transparent 70%); pointer-events: none; }
+.plus-tag { display: inline-block; margin: 0 0 6px; padding: 3px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #b9b6c6, #8e8aa3); }
+.plus-list { margin: 14px 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.plus-list li { display: flex; gap: 10px; align-items: flex-start; }
+.plus-list li::before { content: "✦"; color: var(--pink); font-weight: 700; }
+.small { font-size: .9rem; }
