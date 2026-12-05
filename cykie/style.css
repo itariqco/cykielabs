@@ -206,3 +206,14 @@ footer a { color: var(--muted); }
 .plus-list li { display: flex; gap: 10px; align-items: flex-start; }
 .plus-list li::before { content: "✦"; color: var(--pink); font-weight: 700; }
 .small { font-size: .9rem; }
+
+/* Ask Cykie (site/ask/, built by tool/build_ask_pages.py) */
+.ask-crumbs { font-size: .9rem; color: var(--muted); margin: 0 0 12px; }
+.ask-crumbs a { color: var(--muted); }
+.ask-answer { font-size: 1.12rem; }
+.ask-source { font-size: .92rem; color: var(--muted); }
+.ask-note { font-size: .92rem; color: var(--muted); background: var(--pink-soft); border-radius: 14px; padding: 10px 14px; }
+.ask-list { padding-left: 1.2em; }
+.ask-list li { margin: 8px 0; }
+.ask-cta { margin-top: 2em; padding-top: 1.4em; border-top: 1px dashed var(--line); }
+.ask-cta .btn { margin-top: 4px; }
