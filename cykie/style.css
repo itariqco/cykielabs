@@ -231,3 +231,21 @@ footer a { color: var(--muted); }
 .shots img:hover { transform: translateY(-6px) rotate(-1deg); }
 @media (min-width: 821px) { .hero-shot { width: 310px; } }
 @media (prefers-reduced-motion: reduce) { .feature, .shots img { transition: none; } .feature:hover, .shots img:hover { transform: none; } }
+
+/* Ask Cykie hub: topic chips and two columns of tappable questions */
+.ask-hub { max-width: none; }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 4px; }
+.ask-chips a { padding: 7px 14px; border: 1.5px solid var(--line); border-radius: 999px; font-size: .9rem; font-weight: 600; text-decoration: none; color: var(--ink); }
+.ask-chips a:hover { background: var(--pink-soft); }
+.ask-grid { columns: 2; column-gap: 36px; }
+.ask-sec { break-inside: avoid; padding: 0 0 22px; }
+.doc .ask-sec h2 { margin-top: 0; padding-top: 14px; }
+.ask-sec h2 { scroll-margin-top: 80px; }
+.doc .ask-grid .ask-list { list-style: none; padding: 0; }
+.doc .ask-grid .ask-list li { margin: 0; }
+.ask-grid .ask-list a { display: block; padding: 9px 12px; margin: 0 -12px; border-radius: 12px; text-decoration: none; color: var(--ink); }
+.ask-grid .ask-list a::after { content: " →"; color: var(--pink); }
+.ask-grid .ask-list a:hover { background: var(--pink-soft); }
+@media (max-width: 760px) { .ask-grid { columns: 1; } }
+.brand, .nav a { white-space: nowrap; }
+@media (max-width: 480px) { .top .wrap { gap: 10px; } .brand { font-size: 1.2rem; } .brand img { width: 32px; height: 32px; } .nav { gap: 14px; } .nav a { font-size: .86rem; } }

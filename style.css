@@ -529,7 +529,7 @@ h1.split .w > span { display: inline-block; animation: wordup .9s cubic-bezier(.
 @keyframes wander { 0%, 100% { transform: translate(0, 0) rotate(0); } 30% { transform: translate(10px, -6px) rotate(4deg); } 65% { transform: translate(-8px, 4px) rotate(-3deg); } }
 
 /* ---------- render below-the-fold sections lazily ---------- */
-.band, .rules, .about, .stats, .feature-grid, .faq, footer { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+.band, .rules, .about, .stats, .feature-grid, .faq, footer { content-visibility: auto; contain-intrinsic-height: auto 600px; }
 
 /* ---------- page transitions (Chrome, Edge, Safari 18+) ---------- */
 @view-transition { navigation: auto; }
@@ -744,3 +744,6 @@ footer ul a:hover { transform: translateX(4px); }
 .service-grid { border: 0; gap: 16px; }
 .service-grid > div, .service-grid > div:not(:nth-child(3n+1)) { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
 @media (max-width: 900px) { .app-hero .shots { scroll-padding-left: 16px; } }
+
+/* Apps list: screenshots run off the card's edge instead of stopping short */
+@media (min-width: 901px) { .app { overflow: hidden; } .app .shots { margin-right: calc(-1 * var(--app-pad, clamp(28px, 5vw, 60px))); padding-right: var(--app-pad, clamp(28px, 5vw, 60px)); } }
