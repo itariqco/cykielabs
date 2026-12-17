@@ -680,3 +680,67 @@ footer ul a:hover { transform: translateX(4px); }
 .lp-tag { font-size: .8rem; }
 @media (max-width: 520px) { .lp-tag { padding: 4px; } .lp-tag { font-size: 0; gap: 0; } }
 .app-hero.nur-ul-ummah h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
+
+/* ---------- Doclave (violet, from its icon) ---------- */
+:root { --doc-bg: #f0eaff; --doc: #6d3be0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --doc-bg: #1d1536; --doc: #b79bff; } }
+:root[data-theme="dark"] { --doc-bg: #1d1536; --doc: #b79bff; }
+.app.doclave, .app-hero.doclave, .app-card.doclave { background: var(--doc-bg); }
+.app.doclave .btn, .app-hero.doclave .btn { background: var(--doc); border-color: var(--doc); color: var(--paper); }
+.app.doclave .btn.line { background: transparent; color: var(--ink); border-color: color-mix(in srgb, var(--doc) 45%, transparent); }
+
+/* each app's own accent, used by update cards and feature cards */
+.upd, .feats, .latest-in { --c: var(--accent); }
+.upd.cykie, .feats.cykie, .latest-in.cykie { --c: var(--cykie); }
+.upd.skyshift, .feats.skyshift, .latest-in.skyshift { --c: #8a6df0; }
+.upd.doclave, .feats.doclave, .latest-in.doclave { --c: var(--doc); }
+.upd.groclens, .feats.groclens, .latest-in.groclens { --c: var(--scan); }
+.upd.fitladder, .feats.fitladder, .latest-in.fitladder { --c: var(--fit); }
+.upd.nur-ul-ummah, .feats.nur-ul-ummah, .latest-in.nur-ul-ummah { --c: #c9992f; }
+
+/* ---------- what's new ---------- */
+.updates { padding-top: 24px; }
+.upd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.upd { display: block; text-decoration: none; padding: 24px; border-radius: 24px; border: 1px solid var(--line);
+  background: radial-gradient(130% 110% at 100% 0%, color-mix(in srgb, var(--c) 20%, transparent), transparent 62%), var(--card);
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1), border-color .2s; }
+.upd:hover { transform: translateY(-5px); border-color: var(--c); }
+.upd-app { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .92rem; margin-bottom: 20px; }
+.upd-app img { width: 40px; height: 40px; border-radius: 10px; }
+.upd h3 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 8px; }
+.upd p { color: var(--muted); font-size: .96rem; margin: 0; }
+@media (max-width: 980px) { .upd-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .upd-grid { grid-template-columns: 1fr; } }
+
+/* ---------- app cards: a bigger look at the app ---------- */
+.app-card { min-height: 520px; }
+.app-card .shot { width: 236px; right: -26px; bottom: -196px; border-radius: 26px; }
+.app-card p { max-width: 34ch; }
+@media (max-width: 980px) { .app-card { min-height: 340px; } .app-card .shot { width: 190px; right: -20px; bottom: -190px; } .app-card p { max-width: 56%; } }
+@media (max-width: 520px) { .app-card { min-height: 480px; } .app-card p { max-width: none; } .app-card .shot { width: 210px; bottom: -190px; } }
+
+/* ---------- app page ---------- */
+.app-hero { overflow: hidden; }
+.app-hero .shots { margin-right: calc((100% - 100vw) / 2 - 1px); margin-right: min(0px, calc((1140px - 100vw) / 2)); gap: 18px; padding: 14px 24px 34px 0; }
+.app-hero .shots img { width: 244px; border-radius: 26px; box-shadow: 0 12px 18px -14px rgba(0, 0, 0, .55); }
+@media (max-width: 900px) { .app-hero .shots { margin-inline: -16px; padding-inline: 16px; } .app-hero .shots img { width: 210px; } }
+.latest { margin-top: -34px; position: relative; z-index: 2; }
+.latest-in { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 24px; align-items: center; padding: 22px 26px; border-radius: 24px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 50px -38px rgba(0, 0, 0, .6); }
+.latest-in h2 { font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 4px; }
+.latest-in p { margin: 0; color: var(--muted); font-size: .97rem; }
+.pill { font-weight: 700; font-size: .76rem; padding: 6px 12px; border-radius: 999px; white-space: nowrap; color: var(--c);
+  background: color-mix(in srgb, var(--c) 15%, transparent); }
+@media (max-width: 760px) { .latest-in { grid-template-columns: 1fr; justify-items: start; gap: 14px; } }
+
+.feats .feature-grid { border: 0; gap: 16px; }
+.feats .feature-grid > div, .feats .feature-grid > div:not(:nth-child(3n+1)) { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--card);
+  position: relative; overflow: hidden; }
+.feats .feature-grid > div::before { content: ""; display: block; width: 30px; height: 5px; border-radius: 5px; background: var(--c); margin-bottom: 18px; transition: width .3s cubic-bezier(.2, .7, .2, 1); }
+.feats .feature-grid > div:hover::before { width: 64px; }
+.feats .feature-grid h3 { font-size: 1.22rem; font-weight: 650; letter-spacing: -.015em; }
+
+/* services: the same cards, in the studio's orange */
+.service-grid { border: 0; gap: 16px; }
+.service-grid > div, .service-grid > div:not(:nth-child(3n+1)) { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
+@media (max-width: 900px) { .app-hero .shots { scroll-padding-left: 16px; } }

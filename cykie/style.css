@@ -217,3 +217,17 @@ footer a { color: var(--muted); }
 .ask-list li { margin: 8px 0; }
 .ask-cta { margin-top: 2em; padding-top: 1.4em; border-top: 1px dashed var(--line); }
 .ask-cta .btn { margin-top: 4px; }
+
+/* feature cards: three or four across, never one left over; friendlier hover */
+.features { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { .features { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+.feature { transition: transform .25s ease, border-color .25s ease; }
+.feature:hover { transform: translateY(-4px) rotate(-.4deg); border-color: var(--pink); }
+.feature:nth-child(3n+2) .icon { background: color-mix(in srgb, #7ee0d2 28%, var(--card)); }
+.feature:nth-child(3n) .icon { background: color-mix(in srgb, #c9b6ff 32%, var(--card)); }
+.shots img { transition: transform .25s ease; }
+.shots img:hover { transform: translateY(-6px) rotate(-1deg); }
+@media (min-width: 821px) { .hero-shot { width: 310px; } }
+@media (prefers-reduced-motion: reduce) { .feature, .shots img { transition: none; } .feature:hover, .shots img:hover { transform: none; } }
